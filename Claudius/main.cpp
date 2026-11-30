@@ -5,7 +5,7 @@
 #include "Sprite.h"
 #include "Transform.h"
 #include "Image.h"
-
+#include "Window.h"
 #undef main
 
 // ResourceManager 
@@ -133,13 +133,16 @@ KeyCode TranslateKeyCode(SDL_Keycode code)
 int main()
 {
 	SDL_Init(SDL_INIT_EVERYTHING);
-	SDL_Window* window = SDL_CreateWindow("Base", 0, 0, 0, 0, SDL_WindowFlags::SDL_WINDOW_RESIZABLE);
-	if (window == nullptr)
-	{
-		const char* error = SDL_GetError();
-		return 0;
-	}
-	SDL_Renderer* renderer = SDL_CreateRenderer(window, -1, SDL_RendererFlags::SDL_RENDERER_ACCELERATED);
+	WindowSettings settings{
+	.title = "Base",
+	.x = 0,
+	.y = 0,
+	.width = 0,
+	.height = 0,
+	.flags = SDL_WindowFlags::SDL_WINDOW_RESIZABLE
+	};
+	Window window(settings);
+	SDL_Renderer* renderer = SDL_CreateRenderer(window.get(), -1, SDL_RendererFlags::SDL_RENDERER_ACCELERATED);
 	if (renderer == nullptr)
 	{
 		const char* error = SDL_GetError();
@@ -156,9 +159,9 @@ int main()
 	int height = 500;
 	std::string title = "";
 	game.Enter(width, height, title);
-	SDL_SetWindowSize(window, width, height);
-	SDL_SetWindowTitle(window, title.c_str());
-	SDL_SetWindowPosition(window, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
+	SDL_SetWindowSize(window.get(), width, height);
+	SDL_SetWindowTitle(window.get(), title.c_str());
+	SDL_SetWindowPosition(window.get(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
 	
 	float dt = 1.0f / 60.0f;
 	while (running)
@@ -216,7 +219,6 @@ int main()
 	}
 
 	SDL_DestroyRenderer(renderer);
-	SDL_DestroyWindow(window);
 
 	return 0;
 }
