@@ -5,24 +5,18 @@
 #include "RenderManager.h"
 
 //Constructor.
-Apple::Apple()
+Apple::Apple(int width, int height)
+    : rect(0, 0, width, height),
+    color(0, 255, 0, 0),
+    position(100.0f, 200.0f)
 {
-
 }
 
-void Apple::Initialize(unsigned int width, unsigned int height)
-{
-	//this->width = width;
-	//this->height = height;
-	color.SetColor(0, 255, 0, 0);
-	rect.SetBounds(0, 0, width, height);
-	trans.SetPosition(100, 200);
-	//direction = { -0.05f, 0.05f };
-}
+
 
 void Apple::Render(RenderManager& renderManager)
 {
-	renderManager.Render(rect, color, trans);
+	renderManager.Render(rect, color, position);
 }
 
 

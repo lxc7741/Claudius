@@ -3,20 +3,19 @@
 #include "KeyCode.h"
 #include "Rectangle.h"
 #include "Color.h"
-#include "Transform.h"
+#include "Vector2.h"
 
 struct RenderManager; //<- Kinda like #include "RenderManager.h", not exactly. Can't use functions. Google forward declaration.
 
 struct Apple
 {
 
-	Apple();
+	Apple(int width, int height);
 	void Render(RenderManager& renderManager);
-	void Initialize(unsigned int width, unsigned int height);
 
 	Rectangle rect;
 	Color color;
-	Transform trans;
+	Vector2 position;
 
 	bool new_apple = false;
 };
