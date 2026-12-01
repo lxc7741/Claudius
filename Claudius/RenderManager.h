@@ -2,8 +2,8 @@
 
 #include <vector>
 
+struct Vector2;
 struct Sprite;
-struct Transform;
 struct Rectangle;
 struct Color;
 
@@ -15,11 +15,11 @@ struct RenderManager
 	{
 		const Rectangle& rect;
 		const Color& color;
-		const Transform& trans;
+		const Vector2& position;
 	};
 
 
-	void Render(const Rectangle& rect, const Color& color, const Transform& trans);
+	void Render(const Rectangle& rect, const Color& color, const Vector2& position);
 	void Clear();
 
 	std::vector<RectEntry> rectEntries;

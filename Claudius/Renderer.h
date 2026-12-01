@@ -2,11 +2,13 @@
 #include <SDL.h>
 
 
+class Window;
+
 class Renderer
 {
 public:
     explicit Renderer(
-        SDL_Window* window,
+        Window& window,
         int index = -1,
         Uint32 flags = SDL_RENDERER_ACCELERATED
     );
