@@ -5,6 +5,7 @@
 #include "Image.h"
 #include "Window.h"
 #include"Renderer.h"
+#include "SDLContext.h"
 #undef main
 
 
@@ -72,7 +73,7 @@ KeyCode TranslateKeyCode(SDL_Keycode code)
 
 int main()
 {
-	SDL_Init(SDL_INIT_EVERYTHING);
+	SDLContext sdlContext(SDL_INIT_EVERYTHING);
 	WindowSettings settings{
 	.title = "Base",
 	.x = 0,
