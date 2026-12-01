@@ -6,6 +6,7 @@
 #include "Transform.h"
 #include "Image.h"
 #include "Window.h"
+#include "renderer.h"
 #undef main
 
 // ResourceManager 
@@ -142,16 +143,12 @@ int main()
 	.flags = SDL_WindowFlags::SDL_WINDOW_RESIZABLE
 	};
 	Window window(settings);
-	SDL_Renderer* renderer = SDL_CreateRenderer(window.get(), -1, SDL_RendererFlags::SDL_RENDERER_ACCELERATED);
-	if (renderer == nullptr)
-	{
-		const char* error = SDL_GetError();
-		return 0;
-	}
+	Renderer Renderer(window.get(), -1, SDL_RendererFlags::SDL_RENDERER_ACCELERATED);
+
 	bool running = true;
 	
 	RenderManager renderManager;
-	ResourceImpl resourceImpl(renderer);
+	ResourceImpl resourceImpl(Renderer.get());
 	ResourceManager resourceManager(resourceImpl);
 	Game game(resourceManager);
 
@@ -180,8 +177,8 @@ int main()
 		game.Update(dt);
 		game.Render(renderManager);
 
-		SDL_SetRenderDrawColor(renderer,0,0,0,0);
-		SDL_RenderClear(renderer);
+		SDL_SetRenderDrawColor(Renderer.get(), 0, 0, 0, 0);
+		SDL_RenderClear(Renderer.get());
 		for (auto &&entry : renderManager.spriteEntries)
 		{
 			if (entry.sprite.image != nullptr)
@@ -191,34 +188,32 @@ int main()
 							  static_cast<int>(entry.trans.position.y),
 							  static_cast<int>(entry.sprite.image->width),
 							  static_cast<int>(entry.sprite.image->height) };
-				SDL_RenderCopy(renderer, resourceImpl.GetTexture(entry.sprite.image->id), &src, &dst);
+				SDL_RenderCopy(Renderer.get(), resourceImpl.GetTexture(entry.sprite.image->id), &src, &dst);
 			}
 			else
 			{
-				SDL_SetRenderDrawColor(renderer, entry.sprite.color.r, entry.sprite.color.g, entry.sprite.color.b, entry.sprite.color.a);
+				SDL_SetRenderDrawColor(Renderer.get(), entry.sprite.color.r, entry.sprite.color.g, entry.sprite.color.b, entry.sprite.color.a);
 				SDL_Rect rect{ static_cast<int>(entry.trans.position.x),
 							   static_cast<int>(entry.trans.position.y),
 							   entry.sprite.source.w,
 							   entry.sprite.source.h };
-				SDL_RenderDrawRect(renderer, &rect);
+				SDL_RenderDrawRect(Renderer.get(), &rect);
 			}
 		}
 		for (auto&& entry : renderManager.rectEntries)
 		{
-			SDL_SetRenderDrawColor(renderer, entry.color.r, entry.color.g, entry.color.b, entry.color.a);
+			SDL_SetRenderDrawColor(Renderer.get(), entry.color.r, entry.color.g, entry.color.b, entry.color.a);
 			SDL_Rect rect{ static_cast<int>(entry.trans.position.x),
 						   static_cast<int>(entry.trans.position.y),
 						   entry.rect.w,
 						   entry.rect.h };
 			//SDL_RenderDrawRect(renderer, &rect);	// <- If you want to draw the "outline" of the rectangle.
-			SDL_RenderFillRect(renderer, &rect);  // <- If you want to draw a "filled" rectangle. 
+			SDL_RenderFillRect(Renderer.get(), &rect);  // <- If you want to draw a "filled" rectangle. 
 		}
-		SDL_RenderPresent(renderer);
+		SDL_RenderPresent(Renderer.get());
 		renderManager.Clear();
 		SDL_Delay(1000 / 20); //<- "Framerate".
 	}
-
-	SDL_DestroyRenderer(renderer);
 
 	return 0;
 }
