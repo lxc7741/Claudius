@@ -1,8 +1,9 @@
 #include "renderer.h"
+#include "Window.h"
 #include <stdexcept>
 
-Renderer::Renderer(SDL_Window* window, int index, Uint32 flags)
-	: m_renderer(SDL_CreateRenderer(window, index, flags))
+Renderer::Renderer(Window& window, int index, Uint32 flags)
+	: m_renderer(SDL_CreateRenderer(window.get(), index, flags))
 {
 	if (!m_renderer) {
 		throw std::runtime_error(SDL_GetError());

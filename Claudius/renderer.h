@@ -1,10 +1,13 @@
 #pragma once
 #include <SDL.h>
+
+class Window;
+
 class Renderer
 {
 public:
     // Constructor
-    explicit Renderer(SDL_Window* window, int index = -1, Uint32 flags = SDL_RENDERER_ACCELERATED);
+    explicit Renderer(Window& window, int index = -1, Uint32 flags = SDL_RENDERER_ACCELERATED);
 
     // Destructor
     ~Renderer() noexcept;
