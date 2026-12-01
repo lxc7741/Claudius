@@ -9,11 +9,7 @@ struct Color;
 
 struct RenderManager
 {
-	struct SpriteEntry
-	{
-		const Sprite& sprite;
-		const Transform& trans;
-	};
+	
 
 	struct RectEntry
 	{
@@ -23,10 +19,8 @@ struct RenderManager
 	};
 
 
-	void Render(const Sprite& sprite, const Transform& trans);
 	void Render(const Rectangle& rect, const Color& color, const Transform& trans);
 	void Clear();
 
-	std::vector<SpriteEntry> spriteEntries;
 	std::vector<RectEntry> rectEntries;
 };
